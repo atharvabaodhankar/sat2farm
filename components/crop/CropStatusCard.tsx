@@ -4,8 +4,6 @@ import { Card, Text, Title, useTheme } from 'react-native-paper';
 import { SatelliteData } from '../../types/satellite.types';
 import { parseNDVI } from '../../utils/ndviParser';
 import { Colors } from '../../constants/colors';
-import { format } from 'date-fns';
-
 interface CropStatusCardProps {
   data: SatelliteData;
 }
@@ -35,7 +33,7 @@ export default function CropStatusCard({ data }: CropStatusCardProps) {
         </View>
 
         <Text style={styles.timestamp}>
-          Last Update: {format(new Date(data.timestamp), 'PPP p')}
+          Last Update: {new Date(data.timestamp).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
         </Text>
       </Card.Content>
     </Card>
